@@ -60,7 +60,7 @@ const VEDA_OVERRIDE_THEME = {
   },
 };
 
-function DevseedUIThemeProvider({
+export default function DevseedUIThemeProvider({
   children,
 }: {
   children: JSX.Element | ReactNode;
@@ -72,4 +72,3 @@ function DevseedUIThemeProvider({
   );
 }
 
-export default DevseedUIThemeProvider;

@@ -1,26 +1,18 @@
-import {useSql} from '@sqlrooms/duckdb';
 import {
   BaseRoomConfig,
-  createRoomShellSlice,
-  createRoomStore,
   RoomShell,
   RoomShellSliceState,
-  LayoutTypes, 
-  MAIN_VIEW
 } from '@sqlrooms/room-shell';
-import {Spinner} from '@sqlrooms/ui';
+
 import {z} from 'zod';
-import { mockDatasets } from './mock-data';
-
-// Define panel types
-export const RoomPanelTypes = z.enum([
-  'room-details',
-  'data-sources',
-  MAIN_VIEW,
-] as const);
-export type RoomPanelTypes = z.infer<typeof RoomPanelTypes>;
+import { roomStore } from './store';
 
 
+
+export interface colorMapScale {
+  min: number;
+  max: number;
+}
 /**
  * Room config schema is the persistable part of the app state meant for saving.
  */
@@ -33,57 +25,19 @@ export type RoomConfig = z.infer<typeof RoomConfig>;
  * The whole room state.
  */
 export type RoomState = RoomShellSliceState<RoomConfig> & {
-  // Add your app state here
+  datasets: any[];
+  lastAction: string;
+  setDatasets: (setter: (prev: any[]) => any[]) => void;
+  setLastAction: (action: string) => void;
+  createOpacityHandler: (datasetIndex: number) => (newOpacity: number) => void;
+  createColorMapHandler: (datasetIndex: number) => (newColorMap: string) => void;
+  createColorMapScaleHandler: (datasetIndex: number) => (newScale: colorMapScale) => void;
+  createVisibilityHandler: (datasetIndex: number) => (setter: any) => void;
+  createLayerInfoHandler: (datasetIndex: number) => () => void;
+  createRemoveLayerHandler: (datasetIndex: number) => () => void;
+  createMoveUpHandler: (datasetIndex: number) => () => void;
+  createMoveDownHandler: (datasetIndex: number) => () => void;
 };
-
-function DataSourcesPanel() {
-
-  return <p>Data source panel</p>
-}
-function MainView () {
-  return <p>Main</p>
-}
-/**
- * Create the room store. You can combine your custom state and logic
- * with the slices from the SQLRooms modules.
- */
-const {roomStore, useRoomStore} = createRoomStore<RoomConfig, RoomState>(
-  (set, get, store) => ({
-    ...createRoomShellSlice<RoomConfig>({
-      config: {
-        title: 'My SQLRooms Room',
-        layout: {
-          type: LayoutTypes.enum.mosaic,
-          nodes: {
-            direction: 'row',
-            first: RoomPanelTypes.enum['data-sources'],
-            second: MAIN_VIEW,
-            splitPercentage: 30,
-          },
-        },
-        dataSources: [],
-      },
-      room: {
-        panels: {
-          'data-sources': {
-            title: 'Data Sources',
-            icon: () => null,
-            component: DataSourcesPanel,
-            placement: 'sidebar',
-          },
-          [MAIN_VIEW]: {
-            title: 'Main View',
-            icon: () => null,
-            component: MainView,
-            placement: 'main',
-          },
-        },
-      },
-    })(set, get, store),
-    datasets: mockDatasets
-  }),
-);
-
 
 export const Room = () => (
   <RoomShell

@@ -16,14 +16,19 @@
     "@sqlrooms/ui": "0.24.16",
     "@teamimpact/veda-ui": "6.11.0-alpha.2",
     "@trussworks/react-uswds": "^10.0.2",
+    "buffer": "^6.0.3",
     "lucide-react": "^0.474.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react": "^18.1.1",
+    "react-dom": "^18.1.1",
+    "stream": "^0.0.3",
+    "stream-browserify": "^3.0.0",
+    "styled-components": "^5.1.19",
+    "util": "^0.12.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.28.0",
-    "@types/react": "^19.1.7",
-    "@types/react-dom": "^19.1.6",
+    "@types/react": "^18.1.1",
+    "@types/react-dom": "^18.1.1",
     "@vitejs/plugin-react": "^4.5.2",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.28.0",
